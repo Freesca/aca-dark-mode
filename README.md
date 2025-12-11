@@ -12,13 +12,7 @@ A simple dark mode extension for Alfresco Content App (ACA) with a toggle button
 
 This extension is already part of your workspace. To use it:
 
-1. Import the dark theme styles in your main `styles.scss`:
-
-```scss
-@import '../projects/dark-mode/src/lib/ui/dark-theme.scss';
-```
-
-2. Register the extension in your app configuration (usually in `main.ts` or `app.config.ts`):
+1. Register the extension in your app configuration (usually in `main.ts` or `app.config.ts`):
 
 ```typescript
 import { provideDarkModeExtension } from '@alfresco/aca-dark-mode';
@@ -31,7 +25,7 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-3. Build the extension:
+2. Build the extension:
 
 ```bash
 nx build dark-mode
