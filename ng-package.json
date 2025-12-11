@@ -1,0 +1,16 @@
+{
+  "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
+  "dest": "../../dist/@alfresco/dark-mode",
+  "lib": {
+    "entryFile": "src/index.ts",
+    "styleIncludePaths": ["src"]
+  },
+  "assets": [
+    "assets",
+    {
+      "glob": "**/*.scss",
+      "input": "src/lib/ui",
+      "output": "styles"
+    }
+  ]
+}

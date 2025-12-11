@@ -1,0 +1,39 @@
+{
+  "name": "dark-mode",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "projects/dark-mode",
+  "projectType": "library",
+  "prefix": "aca",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "tsConfig": "projects/dark-mode/tsconfig.lib.json",
+        "project": "projects/dark-mode/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "projects/dark-mode/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": ["{workspaceRoot}/dist/@alfresco/dark-mode"]
+    },
+    "test": {
+      "executor": "@angular-devkit/build-angular:karma",
+      "options": {
+        "codeCoverage": true,
+        "main": "projects/dark-mode/test.ts",
+        "tsConfig": "projects/dark-mode/tsconfig.spec.json",
+        "karmaConfig": "projects/dark-mode/karma.conf.js",
+        "codeCoverageExclude": [],
+        "stylePreprocessorOptions": {
+          "includePaths": ["node_modules"]
+        }
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint"
+    }
+  }
+}

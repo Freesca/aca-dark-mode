@@ -1,0 +1,39 @@
+.aca-dark-mode-toggle {
+  // Button styling
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  // Position at the bottom of the sidenav
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1000;
+  
+  // Icon color in light mode - match header icons (lighter gray)
+  mat-icon {
+    transition: transform 0.3s ease-in-out;
+    color: var(--adf-theme-foreground-text-color-054); // Same as header icons
+  }
+  
+  // Hover state
+  &:hover {
+    background-color: var(--adf-theme-background-hover-color);
+    
+    mat-icon {
+      color: var(--adf-theme-foreground-text-color-087);
+    }
+  }
+  
+  // Add smooth rotation effect on toggle
+  &:active mat-icon {
+    transform: rotate(180deg);
+  }
+  
+  // Ensure proper sizing
+  &.mat-mdc-icon-button {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+  }
+}

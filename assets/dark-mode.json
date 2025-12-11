@@ -1,0 +1,30 @@
+{
+  "$id": "dark-mode",
+  "$name": "Dark Mode Extension",
+  "$version": "1.0.0",
+  "$vendor": "Alfresco",
+  "$description": "Dark mode toggle",
+  
+  "actions": [
+    {
+      "id": "dark-mode.toggle",
+      "type": "TOGGLE_DARK_MODE",
+      "payload": "toggleDarkMode"
+    }
+  ],
+  
+  "features": {
+    "navbar": [
+      {
+        "id": "app.dark-mode",
+        "items": [
+          {
+            "id": "app.dark-mode.toggle",
+            "component": "dark-mode.components.toggle",
+            "order": 1
+          }
+        ]
+      }
+    ]
+  }
+}

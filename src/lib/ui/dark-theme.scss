@@ -1,0 +1,261 @@
+/* stylelint-disable value-keyword-case */
+@use '@angular/material' as mat;
+@use 'sass:map';
+@use './variables/dark-variables' as vars;
+
+// Reuse the same color palettes from ACA for consistency
+// You can customize these if needed
+$black-87-opacity: rgba(black, 0.87);
+$white-87-opacity: rgba(white, 0.87);
+
+$aca-primary-blue: (
+  50: #e0ebf6,
+  100: #b3ccea,
+  200: #80aadc,
+  300: #4d88cd,
+  400: #266fc3,
+  500: #0055b8,
+  600: #004eb1,
+  700: #0044a8,
+  800: #003ba0,
+  900: #002a91,
+  A100: #0055b8,
+  A200: #0a1f8f,
+  A400: #2a7de1,
+  A700: #00c1de,
+  contrast: (
+    50: $black-87-opacity,
+    100: $black-87-opacity,
+    200: $black-87-opacity,
+    300: $black-87-opacity,
+    400: $black-87-opacity,
+    500: white,
+    600: white,
+    700: white,
+    800: $white-87-opacity,
+    900: $white-87-opacity,
+    A100: white,
+    A200: white,
+    A400: white,
+    A700: white
+  )
+);
+
+$aca-accent-green: (
+  50: #e7f3e7,
+  100: #c2e1c2,
+  200: #9acd9a,
+  300: #72b971,
+  400: #53aa52,
+  500: #359b34,
+  600: #30932f,
+  700: #288927,
+  800: #227f21,
+  900: #166d15,
+  A100: #359b34,
+  A200: #00754a,
+  A400: #76bc21,
+  A700: #c2e76b,
+  contrast: (
+    50: $black-87-opacity,
+    100: $black-87-opacity,
+    200: $black-87-opacity,
+    300: $black-87-opacity,
+    400: $black-87-opacity,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: $white-87-opacity,
+    A100: white,
+    A200: white,
+    A400: $black-87-opacity,
+    A700: $black-87-opacity
+  )
+);
+
+$aca-warn: (
+  50: #fdecea,
+  100: #fbcfc9,
+  200: #f8afa6,
+  300: #f58f82,
+  400: #f27767,
+  500: #f05f4c,
+  600: #ee5745,
+  700: #ec4d3c,
+  800: #e94333,
+  900: #e53224,
+  A100: #ffffff,
+  A200: #ffe9e8,
+  A400: #ffb9b5,
+  A700: #ffa19b,
+  contrast: (
+    50: $black-87-opacity,
+    100: $black-87-opacity,
+    200: $black-87-opacity,
+    300: $black-87-opacity,
+    400: $black-87-opacity,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+    A100: $black-87-opacity,
+    A200: $black-87-opacity,
+    A400: $black-87-opacity,
+    A700: $black-87-opacity
+  )
+);
+
+// Define palettes for the dark theme
+$mat-dark-primary-palette: mat.m2-define-palette($aca-primary-blue, A100);
+$mat-dark-accent-palette: mat.m2-define-palette($aca-accent-green, A200);
+$mat-dark-warn-palette: mat.m2-define-palette($aca-warn, A100);
+
+// Typography (same as light theme for consistency)
+$app-typography: mat.m2-define-typography-config(
+  $font-family: 'Open Sans',
+  $headline-1: mat.m2-define-typography-level(112px, 112px, 300),
+  $headline-2: mat.m2-define-typography-level(56px, 56px, 400),
+  $headline-3: mat.m2-define-typography-level(45px, 48px, 400),
+  $headline-4: mat.m2-define-typography-level(34px, 40px, 400),
+  $headline-5: mat.m2-define-typography-level(24px, 32px, 400),
+  $headline-6: mat.m2-define-typography-level(20px, 32px, 400),
+  $subtitle-1: mat.m2-define-typography-level(16px, 28px, 400),
+  $subtitle-2: mat.m2-define-typography-level(14px, 24px, 500),
+  $body-2: mat.m2-define-typography-level(14px, 24px, 500),
+  $body-1: mat.m2-define-typography-level(14px, 20px, 400),
+  $caption: mat.m2-define-typography-level(12px, 20px, 400),
+  $button: mat.m2-define-typography-level(14px, 14px, 500)
+);
+
+// Create the dark theme
+$dark-theme: mat.m2-define-dark-theme(
+  (
+    color: (
+      primary: $mat-dark-primary-palette,
+      accent: $mat-dark-accent-palette,
+      warn: $mat-dark-warn-palette
+    ),
+    typography: $app-typography
+  )
+);
+
+// Mixin to apply dark theme
+@mixin apply-dark-theme($theme) {
+  @include mat.all-component-colors($theme);
+}
+
+// Dark theme class
+// This class will be applied to the <body> element when dark mode is active
+.dark-theme {
+  // Extract theme maps using modern Sass syntax
+  $dark-background: map.get($dark-theme, background);
+  $dark-foreground: map.get($dark-theme, foreground);
+  $dark-primary: map.get(map.get($dark-theme, color), primary);
+  $dark-accent: map.get(map.get($dark-theme, color), accent);
+  $dark-warn: map.get(map.get($dark-theme, color), warn);
+  
+  // Override ALL ADF CSS variables with dark theme values
+  // This automatically themes all ADF components without specific selectors
+  
+  // Theme colors
+  --theme-primary-color: #{mat.m2-get-color-from-palette($dark-primary)};
+  --theme-primary-color-default-contrast: #{mat.m2-get-color-from-palette($dark-primary, default-contrast)};
+  --theme-header-text-color: #{mat.m2-get-color-from-palette($dark-primary, default-contrast)};
+  --adf-theme-primary-50: #{mat.m2-get-color-from-palette($dark-primary, 50)};
+  --adf-theme-primary-100: #{mat.m2-get-color-from-palette($dark-primary, 100)};
+  --adf-theme-primary-300: #{mat.m2-get-color-from-palette($dark-primary, 300)};
+  --adf-theme-primary-900: #{mat.m2-get-color-from-palette($dark-primary, 900)};
+  
+  --theme-warn-color: #{mat.m2-get-color-from-palette($dark-warn)};
+  --theme-warn-color-a700: #{mat.m2-get-color-from-palette($dark-warn, A700)};
+  --theme-warn-color-default-contrast: #{mat.m2-get-color-from-palette($dark-warn, default-contrast)};
+  
+  --theme-accent-color: #{mat.m2-get-color-from-palette($dark-accent)};
+  --theme-accent-color-a200: #{mat.m2-get-color-from-palette($dark-accent, A200)};
+  --theme-accent-color-default-contrast: #{mat.m2-get-color-from-palette($dark-accent, default-contrast)};
+  --theme-accent-500: #{mat.m2-get-color-from-palette($dark-accent, 500)};
+  
+  // Foreground colors
+  --adf-theme-foreground-base-color: #{mat.m2-get-color-from-palette($dark-foreground, base)};
+  --adf-theme-foreground-base-color-065: #{mat.m2-get-color-from-palette($dark-foreground, base, 0.65)};
+  --adf-theme-foreground-base-color-045: #{mat.m2-get-color-from-palette($dark-foreground, base, 0.45)};
+  --adf-theme-foreground-disabled-text-color: #{mat.m2-get-color-from-palette($dark-foreground, disabled-text)};
+  --adf-theme-foreground-divider-color: #{mat.m2-get-color-from-palette($dark-foreground, divider)};
+  --adf-theme-foreground-icon-color: #{mat.m2-get-color-from-palette($dark-foreground, icon)};
+  --adf-theme-foreground-icon-color-054: #{mat.m2-get-color-from-palette($dark-foreground, icon, 0.54)};
+  --adf-theme-foreground-secondary-text-color: #{mat.m2-get-color-from-palette($dark-foreground, secondary-text)};
+  --adf-theme-foreground-text-color: #{mat.m2-get-color-from-palette($dark-foreground, text)};
+  --adf-theme-foreground-text-color-087: #{mat.m2-get-color-from-palette($dark-foreground, text, 0.87)};
+  --adf-theme-foreground-text-color-075: #{mat.m2-get-color-from-palette($dark-foreground, text, 0.75)};
+  --adf-theme-foreground-text-color-064: #{mat.m2-get-color-from-palette($dark-foreground, text, 0.64)};
+  --adf-theme-foreground-text-color-054: #{mat.m2-get-color-from-palette($dark-foreground, text, 0.54)};
+  --adf-theme-foreground-text-color-040: #{mat.m2-get-color-from-palette($dark-foreground, text, 0.4)};
+  --adf-theme-foreground-text-color-027: #{mat.m2-get-color-from-palette($dark-foreground, text, 0.27)};
+  --adf-theme-foreground-text-color-025: #{mat.m2-get-color-from-palette($dark-foreground, text, 0.25)};
+  --adf-theme-foreground-text-color-014: #{mat.m2-get-color-from-palette($dark-foreground, text, 0.14)};
+  --adf-theme-foreground-text-color-007: #{mat.m2-get-color-from-palette($dark-foreground, text, 0.07)};
+  
+  // Background colors
+  --adf-theme-background-card-color: #{mat.m2-get-color-from-palette($dark-background, card)};
+  --adf-theme-background-card-color-087: #{mat.m2-get-color-from-palette($dark-background, card, 0.87)};
+  --theme-background-color: #{mat.m2-get-color-from-palette($dark-background, background)};
+  --adf-theme-background-dialog-color: #{mat.m2-get-color-from-palette($dark-background, dialog)};
+  --adf-theme-background-hover-color: #{mat.m2-get-color-from-palette($dark-background, hover)};
+  --adf-theme-background-selected-button-color: #{mat.m2-get-color-from-palette($dark-background, selected-button)};
+  --adf-theme-background-status-bar-color: #{mat.m2-get-color-from-palette($dark-background, status-bar)};
+  --adf-theme-background-unselected-chip-color: #{mat.m2-get-color-from-palette($dark-background, unselected-chip)};
+  
+  // Specific colors for dark mode
+  --adf-theme-mat-grey-color-a200: #eeeeee;
+  --adf-theme-mat-grey-color-a400: #bdbdbd;
+  --adf-theme-mat-grey-color-50: #fafafa;
+  
+  // Component-specific overrides
+  --adf-metadata-property-panel-border-color: rgba(255, 255, 255, 0.12);
+  --adf-metadata-buttons-background-color: rgba(255, 255, 255, 0.05);
+  --adf-metadata-action-button-clear-color: rgba(255, 255, 255, 0.7);
+  --adf-metadata-property-panel-text-color: rgba(255, 255, 255, 0.7);
+  --adf-metadata-property-panel-label-color: rgba(255, 255, 255, 0.24);
+  --adf-metadata-property-panel-title-color: rgba(255, 255, 255, 0.87);
+  --adf-error-color: #f2b8b5;
+  --adf-secondary-button-background: rgba(255, 255, 255, 0.08);
+  --adf-secondary-modal-text-color: rgba(255, 255, 255, 0.87);
+  --adf-disabled-button-background: rgba(255, 255, 255, 0.12);
+  --adf-chip-border-color: #9e9e9e;
+  --adf-sidenav-active-text-color: rgba(255, 255, 255, 1);
+  
+  // Apply custom dark theme variables from dark-variables.scss
+  & {
+    @each $property, $value in vars.$dark-defaults {
+      #{$property}: #{$value};
+    }
+  }
+  
+  // Apply Material theme AFTER setting CSS variables
+  @include apply-dark-theme($dark-theme);
+  
+  // Fix scrollbars with dark theme
+  * {
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+    
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.3);
+      
+      &:hover {
+        background: rgba(255, 255, 255, 0.4);
+      }
+    }
+    
+    &::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+  }
+}
+
+

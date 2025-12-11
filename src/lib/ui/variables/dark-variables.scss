@@ -1,0 +1,142 @@
+/* stylelint-disable scss/no-global-function-names */
+@use '@angular/material' as mat;
+@use 'sass:color';
+
+// Dark theme variables
+// These are CSS custom properties that will be applied when .dark-theme class is active
+
+$dark-grey-background: rgba(255, 255, 255, 0.12);
+$dark-grey-text-background: rgba(255, 255, 255, 0.05);
+$dark-grey-hover-background: rgba(255, 255, 255, 0.24);
+$dark-blue-save-button-background: #2196f3;
+$dark-blue-checkbox-background: rgb(100, 181, 246);
+$dark-blue-active-table-row: rgb(100, 181, 246, 0.24);
+$dark-heading: #e0e0e0;
+$dark-content: #bdbdbd;
+$dark-divider: rgba(255, 255, 255, 0.12);
+$dark-datetimepicker-font-color: rgba(white, 0.87);
+$dark-datetimepicker-selected-date-background: #2196f3;
+$dark-datetimepicker-cell-focus-border-color: #2196f3;
+$dark-selected-text-color: #e0e0e0;
+$dark-selected-text-background: rgba(255, 255, 255, 0.12);
+$dark-selected-background-color: rgba(100, 181, 246, 0.24);
+$dark-action-button-text-color: #bdbdbd;
+$dark-search-chip-icon-color: #bdbdbd;
+$dark-disabled-chip-background-color: #424242;
+$dark-search-highlight-background-color: #ff6f00;
+$dark-info-snackbar-background: #2196f3;
+$dark-warning-snackbar-background: #ff9800;
+$dark-text-light-color: rgba(255, 255, 255, 0.7);
+$dark-card-background-grey-color: #424242;
+$dark-light-grey-1: #616161;
+$dark-light-grey-2: #757575;
+$dark-light-grey-3: #9e9e9e;
+
+// CSS Variables for dark theme
+// These will be applied inside the .dark-theme class
+$dark-defaults: (
+  --theme-background-color: #303030,
+  --theme-search-background-color: #383838,
+  --theme-text-color: rgba(255, 255, 255, 0.54),
+  --theme-sidenav-text-color: rgba(255, 255, 255, 0.87),
+  --theme-sidenav-hovered-text-color: rgba(255, 255, 255, 1),
+  --theme-sidenav-user-menu-color: rgba(255, 255, 255, 0.87),
+  --theme-tab-active-text-color: rgba(255, 255, 255, 0.87),
+  --theme-text-bold-color: rgba(255, 255, 255, 0.87),
+  --theme-title-color: rgba(255, 255, 255, 0.87),
+  --theme-text-disabled-color: rgba(255, 255, 255, 0.38),
+  --theme-border-color: rgba(255, 255, 255, 0.12),
+  --theme-card-background-color: #424242,
+  --theme-foreground-text-color: rgba(255, 255, 255, 0.72),
+  --theme-foreground-text-bold-color: rgba(255, 255, 255, 0.87),
+  --theme-secondary-text-color: rgba(255, 255, 255, 0.54),
+  --theme-divider-color: rgba(255, 255, 255, 0.12),
+  --theme-dialog-background-color: #424242,
+  --theme-header-text-color: rgba(255, 255, 255, 0.87),
+  --new-button-font-size: 0.9rem,
+  --theme-grey-text-background-color: $dark-grey-text-background,
+  --theme-grey-background-color: $dark-grey-background,
+  --theme-grey-hover-background-color: $dark-grey-hover-background,
+  --theme-blue-button-color: $dark-blue-save-button-background,
+  --theme-info-snackbar-background: $dark-info-snackbar-background,
+  --theme-warning-snackbar-background: $dark-warning-snackbar-background,
+  --theme-blue-checkbox-color: $dark-blue-checkbox-background,
+  --theme-blue-active-table-row-color: $dark-blue-active-table-row,
+  --theme-heading-color: $dark-heading,
+  --theme-content-color: $dark-content,
+  --theme-dropdown-color: #424242,
+  --theme-dropdown-background-hover: #4f4f4f,
+  --theme-grey-divider-color: $dark-divider,
+  --theme-pagination-background-color: #303030,
+  --theme-about-panel-border-color: $dark-grey-background,
+  --theme-about-panel-background-color: #424242,
+  --theme-about-panel-title-color: rgba(255, 255, 255, 0.87),
+  --theme-datetimepicker-font-color: $dark-datetimepicker-font-color,
+  --theme-datetimepicker-selected-date-background: $dark-datetimepicker-selected-date-background,
+  --theme-white-background: #424242,
+  --theme-datetimepicker-cell-focus-border: $dark-datetimepicker-cell-focus-border-color,
+  --theme-selected-text-color: $dark-selected-text-color,
+  --theme-selected-text-background-color: $dark-selected-text-background,
+  --theme-selected-background-color: $dark-selected-background-color,
+  --theme-action-button-text-color: $dark-action-button-text-color,
+  --theme-page-layout-header-background-color: #424242,
+  --theme-search-chip-icon-color: $dark-search-chip-icon-color,
+  --theme-disabled-chip-background-color: $dark-disabled-chip-background-color,
+  --theme-contrast-gray-color: rgba(255, 255, 255, 0.54),
+  --theme-search-highlight-background-color: $dark-search-highlight-background-color,
+  --theme-text-light-color: $dark-text-light-color,
+  --theme-card-background-grey-color: $dark-card-background-grey-color,
+  --theme-light-grey-1: $dark-light-grey-1,
+  --theme-light-grey-2: $dark-light-grey-2,
+  --theme-light-grey-3: $dark-light-grey-3,
+  
+  // Sidebar specific variables
+  --theme-sidenav-background-color: #303030,
+  --theme-sidenav-hovered-background-color: rgba(255, 255, 255, 0.08),
+  --theme-sidenav-active-background-color: #0055b8,
+  
+  // Data table specific variables
+  --theme-datatable-header-background: #424242,
+  --theme-datatable-header-text-color: rgba(255, 255, 255, 0.87),
+  --theme-datatable-row-background: #303030,
+  --theme-datatable-row-hover-background: rgba(255, 255, 255, 0.05),
+  --theme-datatable-row-selected-background: rgba(100, 181, 246, 0.24),
+  --theme-datatable-cell-text-color: rgba(255, 255, 255, 0.87),
+  --theme-datatable-cell-border-color: rgba(255, 255, 255, 0.12),
+  
+  // Breadcrumb variables
+  --theme-breadcrumb-background: #303030,
+  --theme-breadcrumb-text-color: rgba(255, 255, 255, 0.87),
+  --theme-breadcrumb-separator-color: rgba(255, 255, 255, 0.54),
+  
+  // Toolbar/Header variables
+  --theme-toolbar-background: #424242,
+  --theme-toolbar-text-color: rgba(255, 255, 255, 0.87),
+  
+  // Input/Search variables
+  --theme-input-background: #424242,
+  --theme-input-text-color: rgba(255, 255, 255, 0.87),
+  --theme-input-border-color: rgba(255, 255, 255, 0.12),
+  --theme-input-placeholder-color: rgba(255, 255, 255, 0.54),
+  
+  // Menu/Dropdown variables
+  --theme-menu-background: #424242,
+  --theme-menu-text-color: rgba(255, 255, 255, 0.87),
+  --theme-menu-hover-background: rgba(255, 255, 255, 0.08),
+  
+  // Pagination variables
+  --theme-pagination-text-color: rgba(255, 255, 255, 0.87),
+  --theme-pagination-disabled-color: rgba(255, 255, 255, 0.38),
+  
+  // Icon variables
+  --theme-icon-color: rgba(255, 255, 255, 0.87),
+  --theme-icon-disabled-color: rgba(255, 255, 255, 0.38),
+  
+  // Material Design Components overrides
+  --mdc-filled-text-field-container-color: #424242,
+  --mat-form-field-state-layer-color: #424242,
+  --mdc-outlined-text-field-outline-color: rgba(255, 255, 255, 0.12),
+  --mdc-text-button-label-text-color: rgba(255, 255, 255, 0.87),
+  --mat-table-row-item-outline-color: rgba(255, 255, 255, 0.12),
+  
+);

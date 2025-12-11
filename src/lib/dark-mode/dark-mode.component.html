@@ -1,0 +1,8 @@
+<button
+  mat-icon-button
+  class="aca-dark-mode-toggle"
+  [attr.aria-label]="(isDarkMode ? 'DARK_MODE.SWITCH_TO_LIGHT' : 'DARK_MODE.SWITCH_TO_DARK') | translate"
+  [title]="(isDarkMode ? 'DARK_MODE.SWITCH_TO_LIGHT' : 'DARK_MODE.SWITCH_TO_DARK') | translate"
+  (click)="toggleTheme()">
+  <mat-icon>{{ isDarkMode ? 'light_mode' : 'dark_mode' }}</mat-icon>
+</button>

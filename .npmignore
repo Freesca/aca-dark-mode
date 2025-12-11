@@ -1,0 +1,11 @@
+# NPM Ignore - exclude source files when publishing
+src/
+*.ts
+!*.d.ts
+*.spec.ts
+tsconfig*.json
+karma.conf.js
+.eslintrc.js
+test.ts
+
+# Keep only compiled files and assets

@@ -1,0 +1,36 @@
+{
+  "name": "@alfresco/aca-dark-mode",
+  "version": "1.0.0",
+  "description": "Dark mode extension for Alfresco Content App with clean CSS variable override strategy",
+  "keywords": [
+    "alfresco",
+    "aca",
+    "dark-mode",
+    "theme",
+    "extension",
+    "adf",
+    "angular"
+  ],
+  "author": "Your Name <your.email@example.com>",
+  "license": "LGPL-3.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/aca-dark-mode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/aca-dark-mode/issues"
+  },
+  "homepage": "https://github.com/your-username/aca-dark-mode#readme",
+  "peerDependencies": {
+    "@angular/common": "^19.2.0",
+    "@angular/core": "^19.2.0",
+    "@angular/material": "^19.2.0",
+    "@alfresco/adf-core": "^8.4.0",
+    "@alfresco/adf-extensions": "^8.4.0",
+    "@ngx-translate/core": "^16.0.0"
+  },
+  "sideEffects": [
+    "*.scss",
+    "*.css"
+  ]
+}
