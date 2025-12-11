@@ -64,7 +64,3 @@ Edit `assets/dark-mode.json` and modify the `order` property in the header secti
 
 Create new translation files in `assets/i18n/` (e.g., `it.json`, `fr.json`).
 
-## License
-
-MIT
-
